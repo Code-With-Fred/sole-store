@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-ink: #0A0A0A;
+  --color-paper: #FFFFFF;
+  --color-smoke: #F4F4F4;
+  --color-ash: #A1A1A1;
+  --color-line: #E5E5E5;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: #FFFFFF;
+    color: #0A0A0A;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  #root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: #0A0A0A;
+    margin: 0;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbars while keeping scroll functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Safe area bottom padding for sticky bars on notched phones */
+  .safe-area-pb {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  .text-display {
+    font-size: clamp(3rem, 8vw, 8rem);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    font-weight: 700;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+
+  .text-hero {
+    font-size: clamp(2rem, 5vw, 5rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+
+  .text-section {
+    font-size: clamp(1.5rem, 3vw, 3rem);
+    line-height: 1;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+
+  .underline-reveal {
+    position: relative;
+  }
+
+  .underline-reveal::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: #0A0A0A;
+    transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .underline-reveal:hover::after {
+    width: 100%;
+  }
+
+  /* Outlined / stroke text — used on the hero headline middle word */
+  .text-outlined {
+    -webkit-text-stroke: 1.5px white;
+    color: transparent;
+  }
+
+  .image-zoom {
+    overflow: hidden;
+  }
+
+  .image-zoom img {
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .image-zoom:hover img {
+    transform: scale(1.05);
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #F4F4F4;
+}
+::-webkit-scrollbar-thumb {
+  background: #A1A1A1;
+}
+
+/* Focus */
+:focus-visible {
+  outline: 2px solid #0A0A0A;
+  outline-offset: 2px;
+}
