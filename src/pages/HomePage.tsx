@@ -4,7 +4,6 @@ import { motion } from 'framer-motion';
 import { ArrowRight, RotateCcw, Shield, Truck } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { ProductCard } from '../components/layout/ProductCard';
-import { formatPrice } from '../lib/utils';
 import {
   getNewArrivals,
   getBestsellers,
